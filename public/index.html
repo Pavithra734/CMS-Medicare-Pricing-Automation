@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CMS Medicare Automation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+
+                <div>
+                    <h2>CMS Automation</h2>
+                    <span>Medicare Pricing System</span>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-content">
+
+                <p class="menu-title">AUTOMATIONS</p>
+
+                <div class="side-item active">
+                    <i class="fa-solid fa-gears"></i>
+                    <span>Pricing Automation</span>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+
+                    <div>
+                        <strong>System Ready</strong>
+                        <small>Automation service online</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="breadcrumb">Dashboard / Automation</p>
+
+                    <h1>Medicare Pricing Automation</h1>
+
+                    <p class="subtitle">
+                        Download, process and manage CMS Medicare pricing data
+                        automatically.
+                    </p>
+                </div>
+
+
+                <div class="top-status">
+                    <span class="status-dot"></span>
+                    Online
+                </div>
+
+            </header>
+
+
+            <!-- Overview -->
+            <section class="overview">
+
+                <div class="overview-card">
+
+                    <div class="overview-icon blue">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+
+                    <div>
+                        <span>Data Source</span>
+                        <strong>CMS Medicare</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="overview-card">
+
+                    <div class="overview-icon green">
+                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                    </div>
+
+                    <div>
+                        <span>Processing</span>
+                        <strong>Automated</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="overview-card">
+
+                    <div class="overview-icon purple">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <div>
+                        <span>Notifications</span>
+                        <strong>Email Enabled</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Automation Section -->
+            <section class="automation-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Choose Automation</h2>
+
+                        <p>
+                            Select an automation process to begin.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="automation-grid">
+
+
+                    <!-- Clinical -->
+                    <div class="automation-card clinical">
+
+                        <div class="card-top">
+
+                            <div class="card-icon">
+                                <i class="fa-solid fa-microscope"></i>
+                            </div>
+
+                            <span class="badge">
+                                CLFS / PFS
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            Clinical + Physician
+                        </h3>
+
+                        <p>
+                            Process Clinical Laboratory Fee Schedule
+                            and Physician Fee Schedule data.
+                        </p>
+
+
+                        <button
+                            class="automation-btn"
+                            onclick="startAutomation('clinical')"
+                        >
+
+                            <span>Run Automation</span>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- DME -->
+                    <div class="automation-card dme">
+
+                        <div class="card-top">
+
+                            <div class="card-icon">
+                                <i class="fa-solid fa-wheelchair"></i>
+                            </div>
+
+                            <span class="badge">
+                                DMEPOS
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            DME Automation
+                        </h3>
+
+                        <p>
+                            Process Durable Medical Equipment,
+                            Prosthetics, Orthotics and Supplies data.
+                        </p>
+
+
+                        <button
+                            class="automation-btn"
+                            onclick="startAutomation('dme')"
+                        >
+
+                            <span>Run Automation</span>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- Anesthesia -->
+                    <div class="automation-card anesthesia">
+
+                        <div class="card-top">
+
+                            <div class="card-icon">
+                                <i class="fa-solid fa-user-doctor"></i>
+                            </div>
+
+                            <span class="badge">
+                                CY 2026
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            Anesthesia Automation
+                        </h3>
+
+                        <p>
+                            Process anesthesia conversion factors
+                            and locality-adjusted pricing data.
+                        </p>
+
+
+                        <button
+                            class="automation-btn"
+                            onclick="startAutomation('anesthesia')"
+                        >
+
+                            <span>Run Automation</span>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- Processing Status -->
+            <section class="status-panel">
+
+                <div class="status-left">
+
+                    <div class="status-circle">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <div>
+
+                        <span class="status-label">
+                            PROCESSING STATUS
+                        </span>
+
+                        <p id="status">
+                            Ready to start an automation
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="status-right">
+
+                    <span id="statusIndicator">
+                        Ready
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer>
+
+                <span>
+                    CMS Medicare Pricing Management System
+                </span>
+
+                <button
+                    class="exit-btn"
+                    onclick="exitApplication()"
+                >
+
+                    <i class="fa-solid fa-power-off"></i>
+
+                    Exit Application
+
+                </button>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
