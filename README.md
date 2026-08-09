@@ -1,76 +1,59 @@
 # CMS Medicare Pricing Automation
 
-An automation application for downloading, extracting, processing, and importing CMS Medicare Pricing datasets into MySQL.
+A Node.js-based automation application for downloading, extracting, processing, and importing CMS Medicare pricing datasets into MySQL.
 
-The project is designed to automate CMS pricing data workflows for Clinical Laboratory Fee Schedule (CLFS), Physician Fee Schedule (PFS), Durable Medical Equipment, Prosthetics, Orthotics, and Supplies (DMEPOS), and Anesthesia data.
+The application automates the processing of:
 
----
-
-## 📌 Project Overview
-
-This project provides an automated workflow for CMS Medicare pricing data management.
-
-Instead of manually downloading ZIP files, extracting their contents, locating the required data files, and importing the data into MySQL, the application automates these operations through a Node.js and Express.js backend.
-
-### Current automation flow
-
-CMS ZIP URL
-
-↓
-
-Download ZIP file
-
-↓
-
-Extract ZIP file
-
-↓
-
-Extract nested ZIP files if present
-
-↓
-
-Locate/read data files
-
-↓
-
-Load data into MySQL
-
-↓
-
-Validate imported records
-
-↓
-
-Send email notification
+- Clinical Laboratory Fee Schedule (CLFS)
+- Physician Fee Schedule (PFS)
+- Durable Medical Equipment, Prosthetics, Orthotics, and Supplies (DMEPOS)
+- Anesthesia
 
 ---
 
-## 🎯 Objectives
+## Project Overview
 
-The main objectives of this project are:
+CMS Medicare pricing files are published as ZIP files containing different data files and, in some cases, nested ZIP files.
 
-- Automate CMS Medicare pricing file downloads.
-- Extract ZIP files automatically.
-- Support nested ZIP files.
-- Process TXT, CSV, and Excel files.
-- Import pricing data into MySQL.
-- Maintain separate database tables based on dataset requirements.
-- Store CLFS and PFS data in the same `clfs` table.
-- Automate processing through REST APIs.
-- Send email notifications after processing.
-- Notify the user about both successful and failed processing.
-- Allow the system to process requests even when an output file already exists.
+Manually processing these files requires:
+
+1. Downloading the ZIP file.
+2. Extracting the ZIP file.
+3. Extracting nested ZIP files.
+4. Locating the required TXT, CSV, or Excel file.
+5. Loading the data into MySQL.
+6. Validating the imported records.
+7. Sending a processing notification.
+
+This project automates this workflow using Node.js, Express.js, MySQL, and supporting services.
 
 ---
 
-# 📂 Datasets
-
-The application currently works with the following CMS datasets.
-
-## 1. Clinical Laboratory Fee Schedule (CLFS)
-
-CLFS data is imported into:
+## Automation Workflow
 
 ```text
-clfs
+CMS Dataset URL
+       |
+       v
+Download ZIP
+       |
+       v
+Extract ZIP
+       |
+       v
+Extract Nested ZIPs
+       |
+       v
+Locate Data Files
+       |
+       v
+Process Data
+       |
+       v
+Load into MySQL
+       |
+       v
+Validate Records
+       |
+       v
+Send Email Notification
